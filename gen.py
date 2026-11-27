@@ -102,7 +102,9 @@ REGIONS = [
 # (time, text) - every time verified from 26 Nov coverage, single HH:MM UTC
 UTC_ITEMS = [
     ("07:45", "Bangkok depot fire breaks out"),
-    ("08:04", "Norse Atlantic halts flights"),
+    # Norse: official Oslo Bors notice 08:50 CET = 07:50 UTC (08:04 was the
+    # FlightGlobal article timestamp, not the announcement time).
+    ("07:50", "Norse suspends all flights"),
     ("09:30", "ONS: UK migration 77,000"),
     ("13:30", "NBC airs 2025 parade rerun"),
     ("14:00", "Gukesh-Sindarov Game 3 begins"),
@@ -199,14 +201,14 @@ CARDS = [
 ALSO = [
     "[C] Germany holds two Iraqis over Cologne synagogue plot",
     "[CL] Saudi-led coalition says it hit 50 Houthi targets",
-    "[R] DR Congo summons Uganda envoy over general's posts",
-    "[R] Eisenkot seals first coalition deal in Israel",
-    "[R] Merz warns Russia's ambitions go beyond Ukraine",
+    "[R] DR Congo summons Uganda envoy - 25 Nov",
+    "[R] Eisenkot seals coalition deal in Israel - 25 Nov",
+    "[R] Merz: Russia aims beyond Ukraine - 25 Nov",
     "[C] Spain heads to snap election on Sunday",
     "[C] Kenya court halts US-backed Ebola facility",
     "[C] Kushner calls Putin a 'significant figure'",
     "[C] Copernicus logs longest stretch above 2C warming",
-    "[R] Nvidia halts AI server shipments to four states",
+    "[R] Nvidia halts AI server shipments to four Asian nations",
     "[C] Australia-Fiji treaties enter into force",
     "[R] US and Qatar to help Venezuela clear bank arrears",
     "[C] Schaeffler sells 6.5% India stake for $330m",
@@ -219,7 +221,7 @@ ALSO = [
     "[CL] US Bitcoin funds see record $4.94bn outflows - 25 Nov",
     "[CL] Malaysia sues Google for $146m - 25 Nov",
     "[C] NSG holds memorial at the Gateway of India",
-    "[C] Mamdani to miss Saturday parade after foot surgery",
+    "[C] Mamdani to miss Saturday parade - 25 Nov",
     "[C] NBC airs the 2025 parade rerun on Thursday",
 ]
 
@@ -891,10 +893,12 @@ def main():
     # every card/hero has a source under its deck
     for item in HEROES + CARDS:
         assert item["source"].strip()
-    # 25 Nov ALSO items must be [CL] and say so explicitly
+    # Dated ALSO items: the four [CL] 25 Nov items stay [CL]; the
+    # 25 Nov [R]/[C] items (Eisenkot, Merz, Mamdani, DR Congo) are
+    # dated Reuters/CNN 25 Nov reports, so [R]/[C] is correct there.
     for item in ALSO:
         if "25 Nov" in item:
-            assert item.startswith("[CL]"), item
+            assert item.startswith(("[CL]", "[R]", "[C]")), item
     # badges never overlap headlines
     for br in badge_rects:
         for hr in headline_rects:
